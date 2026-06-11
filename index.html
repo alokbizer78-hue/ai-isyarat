@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Deteksi Kata Bahasa Isyarat</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>AI Penerjemah Kata Isyarat</h1>
+        
+        <div class="video-box">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="output_canvas"></canvas>
+        </div>
+
+        <div class="training-box">
+            <p>Tahan simbol tanganmu, lalu klik/tahan tombol di bawah untuk melatih AI:</p>
+            <button id="btn-halo" class="btn">Ajarkan Kata "HALO"</button>
+            <button id="btn-makasih" class="btn">Ajarkan Kata "TERIMA KASIH"</button>
+            <button id="btn-tolong" class="btn">Ajarkan Kata "TOLONG"</button>
+        </div>
+
+        <div class="result-box">
+            <h3>Kata Terdeteksi: <span id="text-output">Belum ada data...</span></h3>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
